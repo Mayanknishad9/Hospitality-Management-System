@@ -76,18 +76,17 @@ hospitality-management-system/
 ## 🙋 Author
 
 **Mayank Nishad**  
+Software Engineering Expert @ xAI (SpacexAI) | Open Source Contributor  
 📧 [mayankn051@gmail.com](mailto:mayankn051@gmail.com)  
-🔗 [GitHub @Mayanknishad9](https://github.com/Mayanknishad9)
+🔗 [GitHub @Mayanknishad9](https://github.com/Mayanknishad9) | [LinkedIn](https://linkedin.com/in/mayanknishad)
 
 ---
 
 ## 📸 Screenshots
 ![image](https://github.com/user-attachments/assets/881a6715-982f-4da5-b783-d7f16680fa6d)
 
-
-
 ---
 
 ## 📜 License
 
-This project is for educational use. All rights reserved © 2025.
+This project is for educational use. All rights reserved © 2025-2026.
