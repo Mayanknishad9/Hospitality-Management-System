@@ -19,8 +19,8 @@ A complete desktop application built using **Core Java**, **Swing GUI**, and **M
 ## 📁 Project Structure
 
 ```
-hospitality-management-system/
-├── project/                  # All Java source files
+Hospitality-Management-System/
+├── Project/                  # All Java source files
 │   ├── Hotel.java
 │   ├── Room.java
 │   ├── Guest.java
