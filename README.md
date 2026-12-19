@@ -44,6 +44,7 @@ Hospitality-Management-System/
    USE hospitality_db;
    ```
 3. Run the contents of `database_schema.sql` to create tables.
+4. The app connects as `root` / `root` to `jdbc:mysql://localhost:3306/hospitality_db`. If your MySQL user or password differ, edit `URL`, `USER` and `PASSWORD` in `Project/DatabaseConnector.java` and rebuild.
 
 ---
 
