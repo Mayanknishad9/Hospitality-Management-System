@@ -68,7 +68,12 @@ public class GuestGUI extends JFrame {
         }
 
         Guest guest = new Guest(name, email, phone);
-        guestDAO.addGuest(guest);
+        try {
+            guestDAO.addGuest(guest);
+        } catch (java.sql.SQLException e) {
+            JOptionPane.showMessageDialog(this, "❌ Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         clearFields();
         loadGuests();
     }

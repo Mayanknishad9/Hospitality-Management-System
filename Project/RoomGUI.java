@@ -75,6 +75,11 @@ public class RoomGUI extends JFrame {
     }
 
     private void addRoom() {
+        if (hotelIdCombo.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this, "Add a hotel first.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
         try {
             int hotelId = (int) hotelIdCombo.getSelectedItem();
             String roomNumber = roomNumberField.getText();
@@ -100,6 +105,9 @@ public class RoomGUI extends JFrame {
 
     private void loadRooms() {
         tableModel.setRowCount(0);
+        if (hotelIdCombo.getSelectedItem() == null) {
+            return;
+        }
         int hotelId = (int) hotelIdCombo.getSelectedItem();
         List<Room> rooms = roomDAO.getRoomsByHotelId(hotelId);
         for (Room r : rooms) {

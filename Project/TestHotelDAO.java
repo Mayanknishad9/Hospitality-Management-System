@@ -1,7 +1,7 @@
 package Project;
 
 public class TestHotelDAO {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws java.sql.SQLException {
         HotelDAO hotelDAO = new HotelDAO();
 
         // Test hotel add
