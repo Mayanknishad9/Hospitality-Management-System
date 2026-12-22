@@ -1,6 +1,7 @@
 package Project;
 
 import java.sql.Date;
+import java.time.LocalDate;
 
 public class Reservation {
     private int reservationId;
@@ -22,6 +23,17 @@ public class Reservation {
         this.roomId = roomId;
         this.checkInDate = checkInDate;
         this.checkOutDate = checkOutDate;
+    }
+
+    // Date.valueOf alone accepts impossible dates such as 2026-02-31
+    public static Date parseDate(String text) {
+        return Date.valueOf(LocalDate.parse(text.trim()));
+    }
+
+    public static void checkStay(Date checkIn, Date checkOut) {
+        if (!checkOut.after(checkIn)) {
+            throw new IllegalArgumentException("Check-out date must be after check-in date.");
+        }
     }
 
     public int getReservationId() { return reservationId; }

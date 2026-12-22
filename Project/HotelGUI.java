@@ -15,7 +15,7 @@ public class HotelGUI extends JFrame {
     public HotelGUI() {
         setTitle("Hotel Management");
         setSize(700, 500);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
 
         hotelDAO = new HotelDAO();
@@ -68,7 +68,12 @@ public class HotelGUI extends JFrame {
         }
 
         Hotel hotel = new Hotel(name, location, amenities);
-        hotelDAO.addHotel(hotel);
+        try {
+            hotelDAO.addHotel(hotel);
+        } catch (java.sql.SQLException e) {
+            JOptionPane.showMessageDialog(this, "❌ Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         clearFields();
         loadHotels();
     }

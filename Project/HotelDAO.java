@@ -6,7 +6,7 @@ import java.util.List;
 public class HotelDAO {
 
     // Add a hotel
-    public void addHotel(Hotel hotel) {
+    public void addHotel(Hotel hotel) throws SQLException {
         try (Connection conn = DatabaseConnector.getConnection()) {
             String sql = "INSERT INTO Hotels (name, location, amenities) VALUES (?, ?, ?)";
             PreparedStatement stmt = conn.prepareStatement(sql);
@@ -15,9 +15,6 @@ public class HotelDAO {
             stmt.setString(3, hotel.getAmenities());
             stmt.executeUpdate();
             System.out.println("✅ Hotel added successfully!");
-        } catch (SQLException e) {
-            System.out.println("❌ Error adding hotel.");
-            e.printStackTrace();
         }
     }
 

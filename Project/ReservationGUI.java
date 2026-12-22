@@ -77,18 +77,24 @@ public class ReservationGUI extends JFrame {
     }
 
     private void loadRoomIds() {
-        List<Room> allRooms = roomDAO.getRoomsByHotelId(1); // Modify for hotel selection if needed
-        for (Room r : allRooms) {
-            roomIdCombo.addItem(r.getRoomId());
+        for (Hotel h : new HotelDAO().getAllHotels()) {
+            for (Room r : roomDAO.getRoomsByHotelId(h.getHotelId())) {
+                roomIdCombo.addItem(r.getRoomId());
+            }
         }
     }
 
     private void makeReservation() {
+        if (guestIdCombo.getSelectedItem() == null || roomIdCombo.getSelectedItem() == null) {
+            JOptionPane.showMessageDialog(this, "Add a guest and a room first.", "Booking Failed", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         try {
             int guestId = (int) guestIdCombo.getSelectedItem();
             int roomId = (int) roomIdCombo.getSelectedItem();
-            Date checkIn = Date.valueOf(checkInField.getText());
-            Date checkOut = Date.valueOf(checkOutField.getText());
+            Date checkIn = Reservation.parseDate(checkInField.getText());
+            Date checkOut = Reservation.parseDate(checkOutField.getText());
 
             Reservation res = new Reservation(guestId, roomId, checkIn, checkOut);
             reservationDAO.addReservation(res);

@@ -7,7 +7,7 @@ import java.util.List;
 public class GuestDAO {
 
     // Add a guest
-    public void addGuest(Guest guest) {
+    public void addGuest(Guest guest) throws SQLException {
         try (Connection conn = DatabaseConnector.getConnection()) {
             String sql = "INSERT INTO Guests (name, email, phone) VALUES (?, ?, ?)";
             PreparedStatement stmt = conn.prepareStatement(sql);
@@ -16,9 +16,6 @@ public class GuestDAO {
             stmt.setString(3, guest.getPhone());
             stmt.executeUpdate();
             System.out.println("✅ Guest added successfully!");
-        } catch (SQLException e) {
-            System.out.println("❌ Error adding guest.");
-            e.printStackTrace();
         }
     }
 

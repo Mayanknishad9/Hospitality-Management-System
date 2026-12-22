@@ -37,31 +37,84 @@ Hospitality-Management-System/
 
 ## 💾 Database Setup
 
-1. Install MySQL and open the MySQL Command Line or Workbench.
-2. Create the database:
-   ```sql
-   CREATE DATABASE hospitality_db;
-   USE hospitality_db;
+1. Install MySQL 8 and start the server.
+2. From the project folder, create the database and tables (the script creates `hospitality_db` itself):
+   ```bash
+   mysql -u root -p -e "source database_schema.sql"
    ```
-3. Run the contents of `database_schema.sql` to create tables.
-4. The app connects as `root` / `root` to `jdbc:mysql://localhost:3306/hospitality_db`. If your MySQL user or password differ, edit `URL`, `USER` and `PASSWORD` in `Project/DatabaseConnector.java` and rebuild.
+   In MySQL Workbench, open `database_schema.sql` and run it.
+
+| Table | Columns |
+|-------|---------|
+| `Hotels` | `hotel_id` (PK), `name`, `location`, `amenities` |
+| `Rooms` | `room_id` (PK), `hotel_id` (FK to Hotels), `room_number`, `type`, `price`, `status` |
+| `Guests` | `guest_id` (PK), `name`, `email`, `phone` |
+| `Reservations` | `reservation_id` (PK), `guest_id` (FK to Guests), `room_id` (FK to Rooms), `check_in_date`, `check_out_date` |
+
+3. Set the connection details as environment variables. The password is not stored in the code.
+
+| Variable | Default |
+|----------|---------|
+| `DB_URL` | `jdbc:mysql://localhost:3306/hospitality_db` |
+| `DB_USER` | `root` |
+| `DB_PASSWORD` | empty |
+
+```bash
+# Windows PowerShell
+$env:DB_PASSWORD = "your-password"
+# Windows cmd
+set DB_PASSWORD=your-password
+# macOS / Linux
+export DB_PASSWORD=your-password
+```
+
+Set the variable in the same terminal you start the app from.
 
 ---
 
 ## 🚀 How to Run
 
-### 📦 Option 1: Run the `.jar` File
+You need Java 8 or newer (`java -version`), a running MySQL server and the database above.
 
-1. Make sure you have Java installed:
-   ```bash
-   java -version
-   ```
-2. Run the app:
-   ```bash
-   java -jar SDE.jar
-   ```
+### 📦 Option 1: Run the `.jar` file
 
-> 💡 Requires MySQL server running and the `hospitality_db` database set up.
+`SDE.jar` includes the MySQL JDBC driver.
+
+```bash
+java -jar SDE.jar
+```
+
+### 🔧 Option 2: Build from source
+
+Needs a JDK. The commands use the driver bundled inside `SDE.jar`; a downloaded [MySQL Connector/J](https://dev.mysql.com/downloads/connector/j/) jar works in its place.
+
+```bash
+javac -encoding UTF-8 -d out Project/*.java
+
+# Windows
+java -cp "out;SDE.jar" Project.DashboardGUI
+# macOS / Linux
+java -cp "out:SDE.jar" Project.DashboardGUI
+```
+
+### ✅ Tests
+
+The date rules can be checked without a database:
+
+```bash
+javac -encoding UTF-8 -d out Project/*.java
+java -cp out Project.TestReservation
+```
+
+`Project.TestHotelDAO` is a manual check that inserts a sample hotel into your database.
+
+---
+
+## 📅 Booking Rules
+
+- Dates use the `YYYY-MM-DD` format and must be real calendar dates.
+- Check-out must be after check-in.
+- A room cannot be booked for dates that overlap an existing reservation. A new stay may start on the day another one ends.
 
 ---
 
