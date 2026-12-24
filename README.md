@@ -12,7 +12,7 @@ A complete desktop application built using **Core Java**, **Swing GUI**, and **M
 - ✅ Make/View Reservations (Guest ↔ Room)  
 - ✅ Dashboard-based navigation  
 - ✅ Live MySQL integration with JDBC  
-- ✅ Exported `.jar` for standalone execution
+- ✅ Exported `.jar` for standalone execution.
 
 ---
 
