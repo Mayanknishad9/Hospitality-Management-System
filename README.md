@@ -2,11 +2,11 @@
 
 A complete desktop application built using **Core Java**, **Swing GUI**, and **MySQL** that allows users to manage hotel data, room bookings, guest information, and reservations — all from an intuitive interface.
 
----
+---s
 
 ## 📌 Features
 
-- ✅ Add/View Hotels  
+- ✅ Add/View Hotels. 
 - ✅ Add/View Rooms for each hotel  
 - ✅ Register/View Guests  
 - ✅ Make/View Reservations (Guest ↔ Room)  
